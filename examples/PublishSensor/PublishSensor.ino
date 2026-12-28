@@ -1,7 +1,7 @@
 // PublishSensor: let the voice module answer questions about this board's sensors.
 //
 // The sketch reports a tank level (an analog sensor) and a hatch switch to the voice module. Then "Blue Chip,
-// what is the tank level?" and "Jarvis, is the hatch open?" are answered from the last report, the module's web
+// what is the tank level?" and "Blue Chip, is the hatch open?" are answered from the last report, the module's web
 // page shows both, and the module's actions can wait on them ("run the pump until the tank level is above 90").
 //
 // A report counts for 5 minutes. After that the module says it has no value, so that a board which stopped

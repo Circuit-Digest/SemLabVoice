@@ -1,6 +1,6 @@
 // PushToTalk: a button in place of the wake word, and a light that shows what the module is doing.
 //
-// Press the button and speak: the voice module listens as if "Jarvis" had been said. The LED is on while the
+// Press the button and speak: the voice module listens as if "Blue Chip" had been said. The LED is on while the
 // module listens, thinks or speaks. The sketch also prints what was heard and what was answered.
 //
 // Wiring (3.3 V logic on the voice module's pins):
@@ -17,7 +17,7 @@
 
 const int BUTTON_PIN = 7;
 const int LED_PIN = LED_BUILTIN;
-const int PIPELINE = 2;  // 1 = "Blue Chip" (device commands), 2 = "Jarvis" (the assistant)
+const int PIPELINE = 1;  // The assistant that listens: 1 = "Blue Chip", 2 = "Jarvis" (needs a service key of yours first)
 
 SemLabVoice voice(Serial1);
 bool wasPressed = false;

@@ -1,7 +1,7 @@
 // GpsLocation: ask the assistant where you are.
 //
 // A GPS module is wired to this board. The sketch gives the assistant a tool, get_location, that reads it.
-// Say "Jarvis, where am I?" and the assistant calls the tool and words the answer. An AI app connected to the
+// Say "Blue Chip, where am I?" and the assistant calls the tool and words the answer. An AI app connected to the
 // module's MCP server can call the same tool.
 //
 // Wiring (3.3 V logic on the voice module's pins):
@@ -43,7 +43,7 @@ void setup() {
                 "Use it for any question about the current position or speed.",
                 "{\"type\":\"object\",\"properties\":{}}", onLocation);
   if (voice.begin()) {
-    Serial.println("Voice module ready. Say: Jarvis, where am I?");
+    Serial.println("Voice module ready. Say: Blue Chip, where am I?");
   } else {
     Serial.print("Voice module not ready, error ");
     Serial.println(voice.lastError());

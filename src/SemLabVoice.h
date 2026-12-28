@@ -170,12 +170,16 @@ public:
     // Switches a device the module knows, on this board or on the module's own pins (0/1, or 0-100 for a level)
     bool setDevice(const char* name, int value);
 
-    // Speaks a text in a pipeline's voice (1 or 2; the wake words are the user's setting)
-    bool say(const char* text, int pipeline = 2);
+    // The module has two assistants, called pipelines: 1 and 2, "Blue Chip" and "Jarvis" on a new module (the wake
+    // words are the user's setting). say(), ask() and listen() use pipeline 1 unless told otherwise. On a new module
+    // pipeline 2 needs a service key of the owner's first: without it they return false and lastError() is 5.
+
+    // Speaks a text in that assistant's voice
+    bool say(const char* text, int pipeline = 1);
     // Runs a turn from text, as if it had been said: the reply is spoken unless speak is false
-    bool ask(const char* text, int pipeline = 2, bool speak = true);
+    bool ask(const char* text, int pipeline = 1, bool speak = true);
     // Opens the microphone, as the wake word does (push-to-talk)
-    bool listen(int pipeline = 2);
+    bool listen(int pipeline = 1);
     // Abandons the turn in progress
     bool cancel();
 

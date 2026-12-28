@@ -5,7 +5,7 @@ An Arduino library for using a **SemLab AI Voice Module** from your own board.
 The module listens for its wake words, understands speech, runs an AI assistant and speaks. Your board (an Arduino, ESP32, STM32, RP2040 or any other with a serial port) adds what the module can't know about: its own hardware and its own logic. With this library a sketch can:
 
 - **name its relays, dimmers, switches and sensors as devices of the module**, so that "Blue Chip, turn on the pump" switches a relay on your board;
-- **give the assistant tools**, such as `get_location`, that your sketch answers: "Jarvis, where am I?";
+- **give the assistant tools**, such as `get_location`, that your sketch answers: "Blue Chip, where am I?";
 - **make the module speak or listen** when your sketch decides to.
 
 AI apps connected to the module's MCP server get the same devices and tools.
@@ -22,7 +22,7 @@ It works with any SemLab AI Voice Module running firmware v1.0.0 or later (AT pr
 
 Three wires between the module's host port and a serial port of your board:
 
-| Voice module | Your board |
+| SemLab AI Voice Module Dev-Board | Your board |
 | :--- | :--- |
 | TXD, GPIO 43 (the module sends) | RX |
 | RXD, GPIO 44 (the module receives) | TX |
@@ -74,7 +74,7 @@ Say "Blue Chip, turn on the pump". The module understands the command and tells 
 
 ## Tools
 
-A tool is a function of your sketch that the AI assistant ("Jarvis") can call when a question needs it.
+A tool is a function of your sketch that either assistant can call when a question needs it.
 
 ```cpp
 void onLocation(SemLabArgs& args, SemLabResult& result) {
@@ -102,12 +102,14 @@ voice.addTool("get_location",
 
 | Call | What happens |
 | :--- | :--- |
-| `voice.say("The tank is full")` | The module says it, in pipeline 2's voice (`say(text, 1)` for pipeline 1's) |
-| `voice.ask("what is the weather")` | A turn from text, as if it had been said. `ask(text, 2, false)` answers without speaking |
-| `voice.listen()` | Opens the microphone, as the wake word does: push-to-talk |
+| `voice.say("The tank is full")` | The module says it, in the first assistant's voice (`say(text, 2)` for the second's) |
+| `voice.ask("what is the weather")` | A turn from text, as if it had been said. `ask(text, 1, false)` answers without speaking |
+| `voice.listen()` | Opens the microphone, as the first assistant's wake word does: push-to-talk (`listen(2)` for the second's) |
 | `voice.cancel()` | Abandons the turn in progress |
 | `voice.onWake(fn)`, `onTranscript(fn)`, `onReply(fn)`, `onState(fn)` | Tell your sketch that a turn started, what was heard, what is answered, and the module's state (`"IDLE"`, `"LISTENING"`, `"THINKING"`, `"SPEAKING"`) |
 | `voice.command("AT+VOL=60")` | Any AT command of the module; `command(line, reply, size)` also gives the reply's data line |
+
+The module has two assistants: 1 and 2, "Blue Chip" and "Jarvis" on a new module. `say()`, `ask()` and `listen()` use the first one unless you name the other. On a new module the first one works with the included OpenRouter credit, and the second one needs a service key of your own first: without it these calls return `false`, with error 5.
 
 Every call that sends something returns `true` when the module accepted it. Otherwise `voice.lastError()` gives the module's error code, such as 3 (busy with a turn), 4 (no Wi-Fi) or 7 (no such device), or `SemLabVoice::kTimeout` when the module did not answer.
 
@@ -133,17 +135,28 @@ The library uses no heap. Its buffers have fixed sizes, set by macros you can de
 | :--- | :--- |
 | `HostRelay` | A relay and a dimmer on your board, switched by voice |
 | `PublishSensor` | A tank level and a hatch switch that the module can answer questions about |
-| `GpsLocation` | A tool: "Jarvis, where am I?" answered from a GPS on your board |
+| `GpsLocation` | A tool: "Blue Chip, where am I?" answered from a GPS on your board |
 | `PushToTalk` | A button in place of the wake word, and a status LED |
 | `SpeakAlert` | Your sketch decides when the module speaks |
 | `UnoSoftwareSerial` | A relay switched by voice from an Arduino UNO, with `SoftwareSerial` |
 
 The examples use `Serial1`, so they need a board with a second hardware serial port (Mega, ESP32, SAMD, STM32, RP2040), except `UnoSoftwareSerial`.
 
+## Versions
+
+| Version | What changed |
+| :--- | :--- |
+| 1.0.1 | `say()`, `ask()` and `listen()` use assistant 1 when you name none, so they work on a new module without a key of your own. Version 1.0.0 used assistant 2: a sketch that relies on it now has to say so, as in `say(text, 2)` or `listen(2)`. The examples use assistant 1 too |
+| 1.0.0 | First release |
+
 ## More
 
 - [docs/HOST_MCU_GUIDE.md](docs/HOST_MCU_GUIDE.md): what your board can add to the module, and the wiring in detail.
 - [docs/AT_COMMANDS.md](docs/AT_COMMANDS.md): the module's AT commands, which this library sends for you.
+- [docs/SCRIPTING.md](docs/SCRIPTING.md): Lua scripts that run on the module itself.
+- [docs/REST_API.md](docs/REST_API.md): the module's HTTP API, for an app of your own on the same network.
+- [docs/MCP_SERVER.md](docs/MCP_SERVER.md): the module's tools for AI apps.
+- [docs/DIY_GUIDE.md](docs/DIY_GUIDE.md): unlocking the Dev-Board for your own firmware. This library doesn't need that.
 - Questions and problems: [GitHub issues](https://github.com/Circuit-Digest/SemLabVoice/issues).
 
 ## License
