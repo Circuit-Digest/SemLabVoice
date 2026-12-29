@@ -146,6 +146,7 @@ The examples use `Serial1`, so they need a board with a second hardware serial p
 
 | Version | What changed |
 | :--- | :--- |
+| 1.0.2 | Shorter, clearer guides. The code and the examples are those of 1.0.1 |
 | 1.0.1 | `say()`, `ask()` and `listen()` use assistant 1 when you name none, so they work on a new module without a key of your own. Version 1.0.0 used assistant 2: a sketch that relies on it now has to say so, as in `say(text, 2)` or `listen(2)`. The examples use assistant 1 too |
 | 1.0.0 | First release |
 
